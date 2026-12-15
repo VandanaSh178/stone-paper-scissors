@@ -5,7 +5,7 @@ const choices=document.querySelectorAll(".choice");
 const msg=document.querySelector("#msg");
 
 const getCompChoice=()=>{
-    const options=["rock","paper","scissor"];
+    const options=["rock","paper","scissors"];
     const randIdx=Math.floor(Math.random()*3);
     return options[randIdx];
 }
@@ -43,7 +43,8 @@ choices.forEach((choice)=>{
 
 const drawgame=()=>{
     console.log("game was draw");
-    msg.innerText="game was draw";
+    msg.innerText="Game was a draw!";
+    msg.style.backgroundColor="#081b31";
 }
 
 const showwinner=(userwin,userchoice,CompChoice)=>{
@@ -51,14 +52,14 @@ const showwinner=(userwin,userchoice,CompChoice)=>{
         userScore++;
         userscorepara.innerText=userScore;
         console.log("you win!");
-        msg.innerText=`you win! ${userchoice} beats ${CompChoice}`;
+        msg.innerText=`You win! ${userchoice} beats ${CompChoice}`;
         msg.style.backgroundColor="green";
     }
     else{
         compScore++;
         compcorepara.innerText=compScore;
         console.log("you lose");
-        msg.innerText=`you lose! ${userchoice} looses ${CompChoice}`;
+        msg.innerText=`You lose! ${CompChoice} beats ${userchoice}`;
         msg.style.backgroundColor="red";
     }
 };
